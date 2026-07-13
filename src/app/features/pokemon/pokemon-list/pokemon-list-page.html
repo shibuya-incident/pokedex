@@ -1,0 +1,22 @@
+<section class="pokemon-list-page">
+
+    <h2>Pokemon List</h2>
+
+    <div class="pokemon-list">
+        <div class="pokemon-card">
+
+        </div>
+
+        <div class="pokemon-list-items">
+            @for (pokemon of pokemons; track $index) {
+
+            <div class="pokemon-list-item">
+                <img src ="icons/masterball-icon.svg" alt="Pokeball Icon" class="pokeball-icon">
+                <a routerLink="/pokemon/{{pokemon.id}}">{{pokemon.id}} -- {{ pokemon.name }} </a>
+            </div>
+            }
+        </div>
+
+    </div>
+
+</section>
