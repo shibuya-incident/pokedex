@@ -1,0 +1,7 @@
+<main class="home">
+  <app-pokedex-shell
+    [state]="pokedexState()"
+    (centerPressed)="openPokedex()"
+    (animationCompleted)="onAnimationCompleted($event)"
+  />
+</main>

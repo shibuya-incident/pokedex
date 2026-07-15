@@ -1,0 +1,16 @@
+<button
+  class="close-button"
+  type="button"
+  [disabled]="disabled()"
+  [attr.aria-label]="label()"
+  (click)="requestClose()"
+>
+  <span class="close-button__icon" aria-hidden="true">
+    <span class="close-button__line close-button__line--first"></span>
+    <span class="close-button__line close-button__line--second"></span>
+  </span>
+
+  <span class="close-button__label">
+    {{ label() }}
+  </span>
+</button>

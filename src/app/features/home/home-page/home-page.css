@@ -1,0 +1,15 @@
+.home {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 4rem);
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgb(45 36 81) 0,
+      rgb(22 18 35) 45%,
+      rgb(8 8 12) 100%
+    );
+}

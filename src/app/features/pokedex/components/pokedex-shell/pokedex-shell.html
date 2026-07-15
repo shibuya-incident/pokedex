@@ -1,0 +1,32 @@
+<div
+  class="pokedex"
+  [attr.data-state]="state()"
+  (animationend)="onAnimationEnd($event)"
+>
+  <div class="pokedex__ambient-glow"></div>
+
+  <section class="pokedex__cover pokedex__cover--left"></section>
+
+  <section class="pokedex__screen">
+    <div class="pokedex__screen-frame">
+      <div class="pokedex__screen-content">
+        <ng-content />
+      </div>
+    </div>
+  </section>
+
+  <section class="pokedex__cover pokedex__cover--right"></section>
+
+  <div class="pokedex__hinge"></div>
+
+  <button
+    class="pokedex__center-button"
+    type="button"
+    aria-label="Open Pokédex"
+    [disabled]="!isInteractive()"
+    (click)="onCenterPressed()"
+  >
+    <span class="pokedex__button-light"></span>
+    <span class="pokedex__button-label">Open</span>
+  </button>
+</div>
