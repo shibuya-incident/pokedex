@@ -3,8 +3,8 @@ import {
   Component,
   signal,
 } from '@angular/core';
-
 import { Router } from '@angular/router';
+
 import { PokedexShell } from '../../pokedex/components/pokedex-shell/pokedex-shell';
 import { PokedexState } from '../../pokedex/enums/pokedex-state';
 
@@ -19,7 +19,7 @@ import { PokedexState } from '../../pokedex/enums/pokedex-state';
 export class HomePage {
   readonly pokedexState = signal<PokedexState>('closed');
 
-  constructor(private readonly router: Router) { }
+  constructor(private readonly router: Router) {}
 
   openPokedex(): void {
     if (this.pokedexState() !== 'closed') {
@@ -35,11 +35,6 @@ export class HomePage {
     }
 
     this.pokedexState.set('opened');
-
-    await this.router.navigate(['/pokedex'], {
-      state: {
-        transition: 'pokedex-opening',
-      },
-    });
+    await this.router.navigateByUrl('/pokemon');
   }
 }

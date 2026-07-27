@@ -19,14 +19,26 @@
 
   <div class="pokedex__hinge"></div>
 
-  <button
-    class="pokedex__center-button"
-    type="button"
-    aria-label="Open Pokédex"
-    [disabled]="!isInteractive()"
-    (click)="onCenterPressed()"
-  >
-    <span class="pokedex__button-light"></span>
-    <span class="pokedex__button-label">Open</span>
-  </button>
+  @if (canOpen()) {
+    <button
+      class="pokedex__center-button"
+      type="button"
+      aria-label="Open Pokédex"
+      (click)="onOpenPressed()"
+    >
+      <span class="pokedex__button-light"></span>
+      <span class="pokedex__button-label">Open</span>
+    </button>
+  }
+
+  @if (canClose()) {
+    <button
+      class="pokedex__close-button"
+      type="button"
+      aria-label="Close Pokédex"
+      (click)="onClosePressed()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  }
 </div>

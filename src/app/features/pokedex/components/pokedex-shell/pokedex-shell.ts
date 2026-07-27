@@ -5,9 +5,8 @@ import {
   input,
   output,
 } from '@angular/core';
+
 import { PokedexState } from '../../enums/pokedex-state';
-
-
 
 @Component({
   selector: 'app-pokedex-shell',
@@ -19,17 +18,27 @@ import { PokedexState } from '../../enums/pokedex-state';
 export class PokedexShell {
   readonly state = input.required<PokedexState>();
 
-  readonly centerPressed = output<void>();
+  readonly openPressed = output<void>();
+  readonly closePressed = output<void>();
   readonly animationCompleted = output<PokedexState>();
 
-  readonly isInteractive = computed(() => this.state() === 'closed');
+  readonly canOpen = computed(() => this.state() === 'closed');
+  readonly canClose = computed(() => this.state() === 'opened');
 
-  onCenterPressed(): void {
-    if (!this.isInteractive()) {
+  onOpenPressed(): void {
+    if (!this.canOpen()) {
       return;
     }
 
-    this.centerPressed.emit();
+    this.openPressed.emit();
+  }
+
+  onClosePressed(): void {
+    if (!this.canClose()) {
+      return;
+    }
+
+    this.closePressed.emit();
   }
 
   onAnimationEnd(event: AnimationEvent): void {

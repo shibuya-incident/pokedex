@@ -1,0 +1,16 @@
+<main class="pokedex-experience">
+  <app-pokedex-shell
+    [state]="state()"
+    (openPressed)="open()"
+    (closePressed)="close()"
+    (animationCompleted)="onAnimationCompleted($event)"
+  >
+    @if (state() === 'opened') {
+      <div class="pokedex-layout">
+        <div class="pokedex-layout__viewport">
+          <router-outlet />
+        </div>
+      </div>
+    }
+  </app-pokedex-shell>
+</main>

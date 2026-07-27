@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.pokedex-experience {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(35, 95, 120, 0.35),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #07151e,
+      #102c3a
+    );
+}
+
+.pokedex-layout {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.pokedex-layout__viewport {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}

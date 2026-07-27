@@ -1,0 +1,158 @@
+<section class="pokemon-list-page">
+  <header class="pokemon-list-page__toolbar">
+    <label class="pokemon-search">
+      <span
+        class="pokemon-search__icon"
+        aria-hidden="true"
+      ></span>
+
+      <input
+        type="search"
+        placeholder="Search Pokémon"
+        aria-label="Search Pokémon"
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+    </label>
+
+    <button
+      type="button"
+      class="pokemon-order"
+      (click)="cycleOrder()"
+    >
+      <span>Order by</span>
+      <strong>{{ orderLabel() }}</strong>
+      <span aria-hidden="true">⇅</span>
+    </button>
+  </header>
+
+  @if (error(); as errorMessage) {
+    <div class="pokemon-list-page__error">
+      <span>{{ errorMessage }}</span>
+
+      <button
+        type="button"
+        (click)="retry()"
+      >
+        Retry
+      </button>
+    </div>
+  }
+
+  <div class="pokemon-list-page__content">
+    <section class="pokemon-preview">
+      @if (detailLoading()) {
+        <div class="pokemon-preview__state">
+          Loading Pokémon...
+        </div>
+      } @else if (selectedPokemon(); as selected) {
+        <header class="pokemon-preview__header">
+          <span>
+            #{{ selected.id.toString().padStart(4, '0') }}
+          </span>
+
+          <strong>{{ selected.name }}</strong>
+        </header>
+
+        <div class="pokemon-preview__artwork">
+          @if (getArtwork(selected); as artwork) {
+            <img
+              [src]="artwork"
+              [alt]="selected.name"
+            />
+          }
+        </div>
+
+        <div class="pokemon-preview__types">
+          @for (entry of selected.types; track entry.type.name) {
+            <span
+              class="pokemon-type"
+              [attr.data-type]="entry.type.name"
+            >
+              {{ entry.type.name }}
+            </span>
+          }
+        </div>
+      } @else {
+        <div class="pokemon-preview__state">
+          Select a Pokémon
+        </div>
+      }
+    </section>
+
+    <section class="pokemon-results">
+      @if (listLoading()) {
+        <div class="pokemon-results__state">
+          Loading entries...
+        </div>
+      } @else if (filteredPokemon().length === 0) {
+        <div class="pokemon-results__state">
+          No Pokémon found
+        </div>
+      } @else {
+        <div class="pokemon-results__list">
+          @for (item of filteredPokemon(); track item.id) {
+            <button
+              type="button"
+              class="pokemon-result"
+              [class.pokemon-result--selected]="
+                item.id === selectedPokemon()?.id
+              "
+              (click)="selectPokemon(item)"
+            >
+              <img
+                [src]="item.spriteUrl"
+                alt=""
+                width="28"
+                height="28"
+              />
+
+              <span class="pokemon-result__number">
+                #{{ item.id.toString().padStart(4, '0') }}
+              </span>
+
+              <strong class="pokemon-result__name">
+                {{ item.name }}
+              </strong>
+            </button>
+          }
+        </div>
+      }
+    </section>
+  </div>
+
+  <footer class="pokemon-pagination">
+    <button
+      type="button"
+      aria-label="Previous page"
+      [disabled]="page() === 1 || listLoading()"
+      (click)="previousPage()"
+    >
+      ‹
+    </button>
+
+    @for (pageNumber of visiblePages(); track pageNumber) {
+      <button
+        type="button"
+        [class.pokemon-pagination__page--active]="
+          pageNumber === page()
+        "
+        [disabled]="listLoading()"
+        (click)="goToPage(pageNumber)"
+      >
+        {{ pageNumber }}
+      </button>
+    }
+
+    <button
+      type="button"
+      aria-label="Next page"
+      [disabled]="
+        page() === totalPages() || listLoading()
+      "
+      (click)="nextPage()"
+    >
+      ›
+    </button>
+  </footer>
+</section>

@@ -1,0 +1,86 @@
+<section class="pokemon-detail-page">
+  <a
+    routerLink="/pokemon"
+    class="pokemon-detail-page__back"
+  >
+    ← Pokédex
+  </a>
+
+  @if (loading()) {
+    <div class="pokemon-detail-page__message">
+      Loading entry...
+    </div>
+  } @else if (error(); as errorMessage) {
+    <div class="pokemon-detail-page__message">
+      {{ errorMessage }}
+    </div>
+  } @else if (pokemon(); as entry) {
+    <article class="pokemon-entry">
+      <header class="pokemon-entry__header">
+        <div>
+          <span class="pokemon-entry__number">
+            #{{ entry.id.toString().padStart(4, '0') }}
+          </span>
+          <h1>{{ entry.name }}</h1>
+        </div>
+
+        <div class="pokemon-entry__types">
+          @for (item of entry.types; track item.slot) {
+            <span>{{ item.type.name }}</span>
+          }
+        </div>
+      </header>
+
+      <div class="pokemon-entry__body">
+        <div class="pokemon-entry__artwork">
+          @if (getArtwork(entry); as artwork) {
+            <img
+              [src]="artwork"
+              [alt]="entry.name"
+            />
+          }
+        </div>
+
+        <dl class="pokemon-entry__facts">
+          <div>
+            <dt>Height</dt>
+            <dd>{{ entry.height / 10 }} m</dd>
+          </div>
+
+          <div>
+            <dt>Weight</dt>
+            <dd>{{ entry.weight / 10 }} kg</dd>
+          </div>
+
+          <div>
+            <dt>Abilities</dt>
+            <dd>
+              @for (
+                item of entry.abilities;
+                track item.ability.name;
+                let last = $last
+              ) {
+                {{ item.ability.name }}{{ last ? '' : ', ' }}
+              }
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <section class="pokemon-entry__stats">
+        <h2>Base stats</h2>
+
+        @for (item of entry.stats; track item.stat.name) {
+          <div class="pokemon-stat">
+            <span>{{ item.stat.name }}</span>
+            <strong>{{ item.base_stat }}</strong>
+            <progress
+              [value]="item.base_stat"
+              max="255"
+            ></progress>
+          </div>
+        }
+      </section>
+    </article>
+  }
+</section>
